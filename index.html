@@ -1217,7 +1217,7 @@ footer .logo{font-size:.95rem}
       <div class="text-card reveal" id="text-to-book">
         <h3>Text to book</h3>
         <p style="color:#c9d7f2;margin:0">Tap below to open your messages with a note ready to go.</p>
-        <a class="btn btn-lime btn-text js-sms" data-via="Text to Book button" href="sms:+16477007014?&amp;body=%F0%9F%8C%90%20WEBSITE%20REQUEST%20(eastendpickleball.github.io)%0A%0AHi!%20I'd%20like%20to%20book%20a%20pickleball%20lesson."><svg aria-hidden="true"><use href="#i-sms"/></svg><span>Text <span data-site="phoneDisplay" style="white-space:nowrap">647-700-7014</span> to Book</span></a>
+        <a class="btn btn-lime btn-text js-sms" data-via="Text to Book button" href="sms:+16477007014?body=Hi%20Andrew%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20to%20book%20a%20pickleball%20lesson."><svg aria-hidden="true"><use href="#i-sms"/></svg><span>Text <span data-site="phoneDisplay" style="white-space:nowrap">647-700-7014</span> to Book</span></a>
         <a class="call-link js-tel" href="tel:+16477007014"><svg aria-hidden="true"><use href="#i-phone"/></svg>Or call <span data-site="phoneDisplay">647-700-7014</span></a>
         <p style="margin:22px 0 0;font-weight:700">Lesson days</p>
         <ul class="days-list js-days-list" aria-label="Lesson days">
@@ -1310,10 +1310,9 @@ footer .logo{font-size:.95rem}
 
   /* Phone links */
   var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  /* ===== WEBSITE SOURCE TAG =====
-     Every text sent from this site starts with a "WEBSITE REQUEST" line so Andrew can tell it came
-     from the website, plus where the visitor found it. Source = ?src= (or utm_source) in the link,
-     else the site they came from (referrer). It's remembered for the visit (and for 30 days). */
+  /* ===== WEBSITE SOURCE (analytics only) =====
+     Source = ?src= (or utm_source) in the link, else the site they came from (referrer).
+     It's remembered for the visit (and for 30 days) and sent to Umami, not included in the text message. */
   var SRC = (function(){
     var NAMES = {qr:'QR code', 'qr-code':'QR code', sign:'QR sign', flyer:'Flyer QR', card:'Business card',
       facebook:'Facebook', fb:'Facebook', 'fb-post':'Facebook post', instagram:'Instagram', ig:'Instagram',
@@ -1352,13 +1351,11 @@ footer .logo{font-size:.95rem}
     return 'Direct/unknown';
   })();
   window.EEP_SOURCE = SRC;
-  function webTag(via){ return '\uD83C\uDF10 WEBSITE REQUEST (eastendpickleball.github.io) | Source: ' + SRC + ' | Via: ' + via; }
-  var TAG_END = "(Please keep the first line, it shows me you found me online. Thanks!)";
-  function tagged(body, via){ return webTag(via) + '\n\n' + String(body).trim() + '\n\n' + TAG_END; }
+  function tagged(body, via){ return String(body).trim(); }
   function track(via){ try { if (window.umami && typeof window.umami.track === 'function') window.umami.track('text-request', {via: via, source: SRC}); } catch(e){} }
-  function smsHref(body, via){ return 'sms:' + S.phoneLink + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(via ? tagged(body, via) : body); }
+  function smsHref(body, via){ return 'sms:' + S.phoneLink + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(String(body).trim()); }
   $$('.js-tel').forEach(function(a){ a.href = 'tel:' + S.phoneLink; });
-  $$('.js-sms').forEach(function(a){ var via = a.getAttribute('data-via') || 'Text to Book button'; a.setAttribute('data-via', via); a.href = smsHref("Hi! I'd like to book a pickleball lesson.", via); });
+  $$('.js-sms').forEach(function(a){ var via = a.getAttribute('data-via') || 'Text to Book button'; a.setAttribute('data-via', via); a.href = smsHref("Hi Andrew, I found you on your website and would like to book a pickleball lesson.", via); });
   /* Count every website text request in Umami (event "text-request"); phone-call taps as "call-tap" */
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href^="sms:"]');
@@ -1471,7 +1468,7 @@ footer .logo{font-size:.95rem}
     function lenText(){ return len===60 ? '1-hour' : len===90 ? '1.5-hour' : '2-hour'; }
     function renderDays(){
       if (!days.length){ box.innerHTML=''; $('.js-av-title').textContent=''; 
-        $('.js-av-slots').innerHTML = '<p class="av-empty">The calendar is being updated. Text <a class="js-sms" data-via="Calendar (no times listed)" href="'+smsHref("Hi Andrew! What lesson times do you have open?", "Calendar (no times listed)")+'">'+S.phoneDisplay+'</a> for open times.</p>'; return; }
+        $('.js-av-slots').innerHTML = '<p class="av-empty">The calendar is being updated. Text <a class="js-sms" data-via="Calendar (no times listed)" href="'+smsHref("Hi Andrew, I found you on your website. What lesson times do you have open?", "Calendar (no times listed)")+'">'+S.phoneDisplay+'</a> for open times.</p>'; return; }
       box.innerHTML = days.map(function(d,i){
         var dt=dObj(d.date);
         if (d.spacer) return '<div class="av-day spacer" aria-hidden="true"></div>';
@@ -1512,8 +1509,8 @@ footer .logo{font-size:.95rem}
       slotsBox.innerHTML = list.map(function(x){
         var label = t12(x.s);
         if (!x.ok) return '<span class="slot booked" aria-label="'+label+' booked"><b>'+label+'</b><small>Booked</small></span>';
-        var body = "Hi Andrew! I'd like to request a " + lenText() + " pickleball lesson on " + long + " at " + label +
-          " (until " + t12(x.s+len) + "). Lesson type: private or group of __. I understand this is a request only, pending court availability. Please let me know if it can be confirmed.";
+        var body = "Hi Andrew, I found you on your website and would like to request a " + lenText() + " pickleball lesson on " + long + " at " + label +
+          " (until " + t12(x.s+len) + "). Lesson type: private or group of __. I know this is a request pending court availability\u2014please let me know if it works!";
         var via = 'Calendar slot';
         return '<a class="slot open" data-via="'+via+'" href="'+smsHref(body, via)+'" title="Request this time" aria-label="Request '+label+' on '+long+' by text"><b>'+label+'</b><small>'+priceAt(x.s, d.date)+'/hr</small><span class="rq">Request</span></a>';
       }).join('');
@@ -1603,7 +1600,7 @@ footer .logo{font-size:.95rem}
     if (bad.length){ bad[0] && bad[0].focus(); return; }
 
     var lines = [
-      "Hi Andrew! I'd like to book a pickleball lesson.",
+      "Hi Andrew, I found you on your website and would like to book a pickleball lesson.",
       "",
       "Name: " + name.value.trim(),
       "Phone: " + phone.value.trim()
