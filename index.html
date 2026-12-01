@@ -1453,15 +1453,26 @@ footer .logo{font-size:.95rem}
         ? {open: WEEKEND_OPEN, close: WEEKEND_CLOSE}
         : {open: WEEKDAY_OPEN, close: WEEKDAY_CLOSE};
     }
-    function slotsFor(d){
+    function slotsFor(d, length){
+      var L = length == null ? len : length;
       var out = [], w = dayWindow(d.date);
       if (d.closedThu || d.past || d.spacer || !allowed[dObj(d.date).getUTCDay()]) return out;
-      for (var s = w.open; s + len <= w.close; s += step){
-        var ok = d.blocked.every(function(b){ return s + len <= b[0] || s >= b[1]; });
+      for (var s = w.open; s + L <= w.close; s += step){
+        var ok = d.blocked.every(function(b){ return s + L <= b[0] || s >= b[1]; });
         if (d.date === today && s < nowMin + notice) ok = false;
         out.push({s:s, ok:ok});
       }
       return out;
+    }
+    /* Full-day close: Thursday off, the 4-hour booked-lesson cap, or an
+       all-day busy event (blocked covers midnight-to-midnight). A day that
+       merely has 0 opens for the selected length (e.g. 2-hour) but still
+       has 1-hour slots must stay a normal clickable day. */
+    function dayFullyClosed(d){
+      if (!d || d.past || d.spacer) return false;
+      if (d.closedThu) return true;
+      var blocked = d.blocked || [];
+      return blocked.some(function(b){ return b[0] <= 0 && b[1] >= 1440; });
     }
     function isWeekend(date){ var w = dObj(date).getUTCDay(); return w === 0 || w === 6; }
     function priceAt(s, date){ if (isWeekend(date)) return S.weekendPrivatePrice; return S.privateDayPrice; }
@@ -1477,7 +1488,7 @@ footer .logo{font-size:.95rem}
             '<b>'+f(dt,{weekday:'short'})+'</b><span>'+f(dt,{month:'short',day:'numeric'})+'</span>'+
             '<small>Past</small></button>';
         }
-        if (d.closedThu){
+        if (d.closedThu || dayFullyClosed(d)){
           return '<div class="av-day closed-thu" aria-disabled="true" aria-label="'+f(dt,{weekday:'long',month:'long',day:'numeric'})+', no availability">'+
             '<b>'+f(dt,{weekday:'short'})+'</b><span>'+f(dt,{month:'short',day:'numeric'})+'</span>'+
             '<small><span class="av-label-full">No availability</span><span class="av-label-short">No spots</span></small></div>';
@@ -1498,9 +1509,11 @@ footer .logo{font-size:.95rem}
         slotsBox.innerHTML = d && d.past ? '<p class="av-empty">This day has already passed. Please pick another day.</p>' : '';
         return;
       }
-      if (d.closedThu){
+      if (d.closedThu || dayFullyClosed(d)){
         $('.js-av-title').textContent = long;
-        slotsBox.innerHTML = '<div class="av-disclaimer" role="status"><strong>Closed Thursdays, no bookings</strong><p>Thursday is a complete day off. Please pick another day.</p></div>';
+        slotsBox.innerHTML = d.closedThu
+          ? '<div class="av-disclaimer" role="status"><strong>Closed Thursdays, no bookings</strong><p>Thursday is a complete day off. Please pick another day.</p></div>'
+          : '<div class="av-disclaimer" role="status"><strong>No availability</strong><p>This day is fully booked. Please pick another day.</p></div>';
         return;
       }
       $('.js-av-title').textContent = long + ' \u00b7 ' + lenText().replace('-',' ') + ' lessons';
@@ -1525,7 +1538,7 @@ footer .logo{font-size:.95rem}
       /* Hours come only from the WEEKDAY_ and WEEKEND_ hard blocks above, never from JSON or fallbacks. */
       step = (num(A.step) && A.step > 0) ? A.step : 30; notice = num(A.minNotice) ? A.minNotice : 60;
       sel = 0;
-      for (var i=0;i<days.length;i++){ if (!days[i].past && !days[i].closedThu && !days[i].spacer && slotsFor(days[i]).some(function(x){return x.ok})){ sel=i; break; } }
+      for (var i=0;i<days.length;i++){ if (!days[i].past && !days[i].closedThu && !days[i].spacer && !dayFullyClosed(days[i]) && slotsFor(days[i]).some(function(x){return x.ok})){ sel=i; break; } }
       renderDays();
       var t = ts(A), meta = metaBase;
       if (isFinite(t)) meta += ' Last updated ' + new Date(t).toLocaleString('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) + ' (Toronto time).';
