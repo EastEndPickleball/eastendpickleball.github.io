@@ -84,7 +84,7 @@
         "Wednesday",
         "Friday"
       ],
-      "opens": "11:30",
+      "opens": "12:00",
       "closes": "17:00"
     },
     {
@@ -172,7 +172,7 @@
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "Private 1-on-1 Pickleball Lesson, weekdays 11:30am-5pm",
+        "name": "Private 1-on-1 Pickleball Lesson, weekdays 12pm-5pm",
         "price": "80",
         "priceCurrency": "CAD",
         "priceSpecification": {
@@ -182,14 +182,14 @@
           "unitCode": "HUR",
           "unitText": "per hour"
         },
-        "description": "Private 1-on-1 lesson, 11:30am to 5pm. All-inclusive: court fees, balls and paddles included.",
+        "description": "Private 1-on-1 lesson, 12pm to 5pm. All-inclusive: court fees, balls and paddles included.",
         "itemOffered": {
           "@id": "https://eastendpickleball.github.io/#private"
         }
       },
       {
         "@type": "Offer",
-        "name": "Group Pickleball Lesson, 2 players, weekdays 11:30am-5pm",
+        "name": "Group Pickleball Lesson, 2 players, weekdays 12pm-5pm",
         "price": "120",
         "priceCurrency": "CAD",
         "priceSpecification": {
@@ -199,14 +199,14 @@
           "unitCode": "HUR",
           "unitText": "per hour"
         },
-        "description": "Total per hour for a group of 2, 11:30am to 5pm. All-inclusive: court fees, balls and paddles included.",
+        "description": "Total per hour for a group of 2, 12pm to 5pm. All-inclusive: court fees, balls and paddles included.",
         "itemOffered": {
           "@id": "https://eastendpickleball.github.io/#group"
         }
       },
       {
         "@type": "Offer",
-        "name": "Group Pickleball Lesson, 3 players, weekdays 11:30am-5pm",
+        "name": "Group Pickleball Lesson, 3 players, weekdays 12pm-5pm",
         "price": "150",
         "priceCurrency": "CAD",
         "priceSpecification": {
@@ -216,14 +216,14 @@
           "unitCode": "HUR",
           "unitText": "per hour"
         },
-        "description": "Total per hour for a group of 3, 11:30am to 5pm. All-inclusive: court fees, balls and paddles included.",
+        "description": "Total per hour for a group of 3, 12pm to 5pm. All-inclusive: court fees, balls and paddles included.",
         "itemOffered": {
           "@id": "https://eastendpickleball.github.io/#group"
         }
       },
       {
         "@type": "Offer",
-        "name": "Group Pickleball Lesson, 4 players, weekdays 11:30am-5pm",
+        "name": "Group Pickleball Lesson, 4 players, weekdays 12pm-5pm",
         "price": "150",
         "priceCurrency": "CAD",
         "priceSpecification": {
@@ -233,7 +233,7 @@
           "unitCode": "HUR",
           "unitText": "per hour"
         },
-        "description": "Total per hour for a group of 4, 11:30am to 5pm. All-inclusive: court fees, balls and paddles included.",
+        "description": "Total per hour for a group of 4, 12pm to 5pm. All-inclusive: court fees, balls and paddles included.",
         "itemOffered": {
           "@id": "https://eastendpickleball.github.io/#group"
         }
@@ -330,7 +330,7 @@
       "name": "How much does a pickleball lesson cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Weekdays (Mon, Tue, Wed and Fri): private 1-on-1 lessons are $80/hr from 11:30am to 5pm. Group lessons are priced as a total per hour for the whole group: $120/hr for 2 players and $150/hr for 3 or 4 players. Weekends (Sat and Sun, 12pm to 10pm, members' prime booking hours): $100/hr private, $150/hr for 2 players and $170/hr for 3 or 4 players. All prices are tax included."
+        "text": "Weekdays (Mon, Tue, Wed and Fri): private 1-on-1 lessons are $80/hr from 12pm to 5pm. Group lessons are priced as a total per hour for the whole group: $120/hr for 2 players and $150/hr for 3 or 4 players. Weekends (Sat and Sun, 12pm to 10pm, members' prime booking hours): $100/hr private, $150/hr for 2 players and $170/hr for 3 or 4 players. All prices are tax included."
       }
     },
     {
@@ -370,7 +370,7 @@
       "name": "What days and times are lessons available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Lessons are available Monday, Tuesday, Wednesday and Friday from 11:30am to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings. Weekend lessons use weekend rates."
+        "text": "Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings. Weekend lessons use weekend rates."
       }
     },
     {
@@ -399,11 +399,11 @@ var SITE = {
   courts:       "9",                // number of dedicated pickleball courts
 
   /* ---- PRICES (shown exactly as typed) ----
-     Weekdays use one flat rate for the whole 11:30am - 5pm window.
+     Weekdays use one flat rate for the whole 12pm - 5pm window.
      Weekend prices are separate. */
-  privateDayPrice:     "$80",   privateDayHours:     "11:30am - 5pm",
+  privateDayPrice:     "$80",   privateDayHours:     "12pm - 5pm",
   /* Group prices are the TOTAL per hour for the whole group.
-     One weekday rate, 11:30am - 5pm. */
+     One weekday rate, 12pm - 5pm. */
   group2DayPrice: "$120",
   group3DayPrice: "$150",
   group4DayPrice: "$150",
@@ -434,7 +434,7 @@ var SITE = {
      showNotice: true shows it, false hides it.
      Leave noticeText as "" to have it written automatically from the days above. */
   showNotice: true,
-  noticeText: "Lessons are available Monday, Tuesday, Wednesday and Friday from 11:30am to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings."
+  noticeText: "Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings."
 };
 /* ===================== END OF SITE SETTINGS ===================== */
 </script>
@@ -677,9 +677,11 @@ p{margin:0 0 1em}
 @media (min-width:960px){.book-grid{grid-template-columns:.85fr 1.15fr;align-items:start}}
 .text-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:28px 24px}
 .text-card h3{font-size:1.4rem;text-transform:uppercase}
-.btn-text{width:100%;min-height:56px;font-size:1.1rem;padding:20px 22px;margin:10px 0 14px}
-.btn-text svg{width:26px;height:26px}
-@media (max-width:420px){.btn-text{min-height:56px;font-size:.98rem;padding:18px 16px;gap:8px;text-align:center}}
+.book-actions{display:flex;flex-direction:column;gap:10px;margin:10px 0 14px}
+.btn-text{width:100%;min-height:56px;font-size:1.1rem;padding:20px 22px;margin:0;text-align:center}
+.btn-text svg{width:26px;height:26px;flex:none}
+@media (max-width:420px){.btn-text{min-height:56px;font-size:.98rem;padding:18px 16px;gap:8px}}
+.book-actions .btn-ghost{border-width:2px}
 .call-link{display:inline-flex;align-items:center;gap:8px;color:var(--mint);font-weight:700;text-decoration:none}
 .call-link:hover{text-decoration:underline}
 .call-link svg{width:18px;height:18px}
@@ -913,7 +915,7 @@ footer .logo{font-size:.95rem}
     <div>
       <h1><span class="kicker">East End Pickleball · Pickleball Lessons in Scarborough</span> Level up your <span class="hl">pickleball</span> game</h1>
       <!-- Availability banner: edit in SITE SETTINGS at the top -->
-      <p class="notice js-notice" role="status"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="js-notice-text">Lessons are available Monday, Tuesday, Wednesday and Friday from 11:30am to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</span></p>
+      <p class="notice js-notice" role="status"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="js-notice-text">Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</span></p>
       <div class="cred"><svg aria-hidden="true"><use href="#i-cert"/></svg>Level 1 Certified Instructor</div>
       <p class="sub">Fun, focused <strong>private &amp; group pickleball coaching</strong> for beginners to intermediates in Scarborough's East End, with a Level 1 certified pickleball instructor at <span data-site="venueName">Picktopia</span>.</p>
       <div class="hero-ctas">
@@ -1017,7 +1019,7 @@ footer .logo{font-size:.95rem}
         <div class="pcard-top"><div class="ic"><svg aria-hidden="true"><use href="#i-user"/></svg></div><h3>Private 1-on-1</h3></div>
         <p class="desc">Full attention on your game. The fastest way to build skills and confidence.</p>
         <ul class="rows">
-          <li class="row"><div class="lbl"><strong>Weekdays</strong><span data-site="privateDayHours">11:30am - 5pm</span></div><div class="amt"><span data-site="privateDayPrice">$80</span><small>/hr</small></div></li>
+          <li class="row"><div class="lbl"><strong>Weekdays</strong><span data-site="privateDayHours">12pm - 5pm</span></div><div class="amt"><span data-site="privateDayPrice">$80</span><small>/hr</small></div></li>
           <li class="row weekend"><div class="lbl"><strong>Weekends (Sat &amp; Sun)</strong><span><span data-site="weekendHours">12pm - 10pm</span> &middot; prime time</span></div><div class="amt"><span data-site="weekendPrivatePrice">$100</span><small>/hr</small></div></li>
         </ul>
         <ul class="incl"><li><svg aria-hidden="true"><use href="#i-check"/></svg>Court fees</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Balls</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Paddles</li></ul>
@@ -1030,7 +1032,7 @@ footer .logo{font-size:.95rem}
         <p class="desc">Bring your friends, partner or family. Prices are the total per hour for the whole group.</p>
         <table class="gtable">
           <caption class="sr-only">Group lesson rates, total per hour for the whole group</caption>
-          <thead><tr><th scope="col">Weekdays</th><th scope="col"><span data-site="privateDayHours">11:30am - 5pm</span></th></tr></thead>
+          <thead><tr><th scope="col">Weekdays</th><th scope="col"><span data-site="privateDayHours">12pm - 5pm</span></th></tr></thead>
           <tbody>
             <tr><th scope="row">2 people</th><td><span class="gp"><span data-site="group2DayPrice">$120</span><small>/hr</small></span><span class="pp" data-pp="group2DayPrice" data-n="2"></span></td></tr>
             <tr><th scope="row">3 people</th><td><span class="gp"><span data-site="group3DayPrice">$150</span><small>/hr</small></span><span class="pp" data-pp="group3DayPrice" data-n="3"></span></td></tr>
@@ -1136,7 +1138,7 @@ footer .logo{font-size:.95rem}
       </details>
       <details>
         <summary><h3>How much does a pickleball lesson cost?</h3></summary>
-        <div class="ans"><p>Weekdays (Mon, Tue, Wed and Fri): private 1-on-1 lessons are $80/hr from 11:30am to 5pm. Group lessons are priced as a total per hour for the whole group: $120/hr for 2 players and $150/hr for 3 or 4 players. Weekends (Sat and Sun, 12pm to 10pm, members' prime booking hours): $100/hr private, $150/hr for 2 players and $170/hr for 3 or 4 players. All prices are tax included.</p></div>
+        <div class="ans"><p>Weekdays (Mon, Tue, Wed and Fri): private 1-on-1 lessons are $80/hr from 12pm to 5pm. Group lessons are priced as a total per hour for the whole group: $120/hr for 2 players and $150/hr for 3 or 4 players. Weekends (Sat and Sun, 12pm to 10pm, members' prime booking hours): $100/hr private, $150/hr for 2 players and $170/hr for 3 or 4 players. All prices are tax included.</p></div>
       </details>
       <details>
         <summary><h3>How do I see which lesson times are open?</h3></summary>
@@ -1156,7 +1158,7 @@ footer .logo{font-size:.95rem}
       </details>
       <details>
         <summary><h3>What days and times are lessons available?</h3></summary>
-        <div class="ans"><p>Lessons are available Monday, Tuesday, Wednesday and Friday from 11:30am to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings. Weekend lessons use weekend rates.</p></div>
+        <div class="ans"><p>Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings. Weekend lessons use weekend rates.</p></div>
       </details>
       <details>
         <summary><h3>How do I book a pickleball lesson?</h3></summary>
@@ -1176,7 +1178,7 @@ footer .logo{font-size:.95rem}
     <div class="avail-head reveal">
       <span class="eyebrow">Availability</span>
       <h2>Open lesson times</h2>
-      <p class="lead">Pick a day, then tap a green time to send me a request. I'll confirm by text once the court is secured. Lessons are available Monday, Tuesday, Wednesday and Friday from 11:30am to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</p>
+      <p class="lead">Pick a day, then tap a green time to send me a request. I'll confirm by text once the court is secured. Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</p>
     </div>
     <div class="avail-card reveal" id="open-times">
       <div class="av-bar">
@@ -1200,7 +1202,7 @@ footer .logo{font-size:.95rem}
     </div>
   </div>
 <!-- AVAILABILITY-DATA:START -->
-<script type="application/json" id="availability-data">{"version":1,"generatedAt":"2026-10-30T14:28:41-04:00","updated":"2026-10-30T14:28-04:00","tz":"America/Toronto","open":690,"weekendOpen":720,"close":1020,"weekendClose":1320,"step":30,"gap":30,"minNotice":60,"days":[{"date":"2026-10-30","blocked":[[660,840]]},{"date":"2026-10-31","blocked":[[570,690]]},{"date":"2026-11-01","blocked":[]},{"date":"2026-11-02","blocked":[[690,810]]},{"date":"2026-11-03","blocked":[[660,960]]},{"date":"2026-11-04","blocked":[[870,1050]]},{"date":"2026-11-06","blocked":[[660,1080]]},{"date":"2026-11-07","blocked":[]},{"date":"2026-11-08","blocked":[]},{"date":"2026-11-09","blocked":[]},{"date":"2026-11-10","blocked":[]},{"date":"2026-11-11","blocked":[[870,1020]]},{"date":"2026-11-13","blocked":[]},{"date":"2026-11-14","blocked":[]},{"date":"2026-11-15","blocked":[]},{"date":"2026-11-16","blocked":[]},{"date":"2026-11-17","blocked":[]},{"date":"2026-11-18","blocked":[[870,990]]}]}</script>
+<script type="application/json" id="availability-data">{"version":1,"generatedAt":"2026-10-30T14:28:41-04:00","updated":"2026-10-30T14:28-04:00","tz":"America/Toronto","open":720,"weekendOpen":720,"close":1020,"weekendClose":1320,"step":30,"gap":30,"minNotice":60,"days":[{"date":"2026-10-30","blocked":[[660,840]]},{"date":"2026-10-31","blocked":[[570,690]]},{"date":"2026-11-01","blocked":[]},{"date":"2026-11-02","blocked":[[690,810]]},{"date":"2026-11-03","blocked":[[660,960]]},{"date":"2026-11-04","blocked":[[870,1050]]},{"date":"2026-11-06","blocked":[[660,1080]]},{"date":"2026-11-07","blocked":[]},{"date":"2026-11-08","blocked":[]},{"date":"2026-11-09","blocked":[]},{"date":"2026-11-10","blocked":[]},{"date":"2026-11-11","blocked":[[870,1020]]},{"date":"2026-11-13","blocked":[]},{"date":"2026-11-14","blocked":[]},{"date":"2026-11-15","blocked":[]},{"date":"2026-11-16","blocked":[]},{"date":"2026-11-17","blocked":[]},{"date":"2026-11-18","blocked":[[870,990]]}]}</script>
 <!-- AVAILABILITY-DATA:END -->
 </section>
 
@@ -1210,20 +1212,23 @@ footer .logo{font-size:.95rem}
   <div class="wrap" style="position:relative">
     <span class="eyebrow">Book a Lesson</span>
     <h2>Book a pickleball lesson</h2>
-    <p class="lead">The quickest way to book is by text. Tap an open time in the <a href="#availability" style="color:var(--mint)">availability calendar</a> above, or send me a message with the lesson you'd like and the times that work for you, and I'll get back to you.</p>
+    <p class="lead">The quickest way to book is by text or online. Tap an open time in the <a href="#availability" style="color:var(--mint)">availability calendar</a> above, use the <a href="https://calendly.com/gozza1979/30min" target="_blank" rel="noopener noreferrer" style="color:var(--mint)">Book online</a> button, or send me a message with the lesson you'd like and the times that work for you, and I'll get back to you.</p>
 
     <div class="book-grid">
       <!-- Text / call card -->
       <div class="text-card reveal" id="text-to-book">
         <h3>Text to book</h3>
-        <p style="color:#c9d7f2;margin:0">Tap below to open your messages with a note ready to go.</p>
+        <p style="color:#c9d7f2;margin:0">Tap below to open your messages with a note ready to go, or book a time online.</p>
+        <div class="book-actions">
         <a class="btn btn-lime btn-text js-sms" data-via="Text to Book button" href="sms:+16477007014?body=Hi%20Andrew%2C%20I%20found%20you%20on%20your%20website%20and%20would%20like%20to%20book%20a%20pickleball%20lesson."><svg aria-hidden="true"><use href="#i-sms"/></svg><span>Text <span data-site="phoneDisplay" style="white-space:nowrap">647-700-7014</span> to Book</span></a>
+        <a class="btn btn-ghost btn-text" data-via="Book online button" href="https://calendly.com/gozza1979/30min" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>Book online</span></a>
+        </div>
         <a class="call-link js-tel" href="tel:+16477007014"><svg aria-hidden="true"><use href="#i-phone"/></svg>Or call <span data-site="phoneDisplay">647-700-7014</span></a>
         <p style="margin:22px 0 0;font-weight:700">Lesson days</p>
         <ul class="days-list js-days-list" aria-label="Lesson days">
           <li class="open">Mon</li><li class="open">Tue</li><li class="open">Wed</li><li class="closed">Thu</li><li class="open">Fri</li><li class="open">Sat</li><li class="open">Sun</li>
         </ul>
-        <p class="notice js-notice"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="js-notice-text">Lessons are available Monday, Tuesday, Wednesday and Friday from 11:30am to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</span></p>
+        <p class="notice js-notice"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="js-notice-text">Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</span></p>
       </div>
 
       <!-- Booking request form (no server needed: it opens a text message) -->
@@ -1275,7 +1280,7 @@ footer .logo{font-size:.95rem}
 <!-- =================== STICKY MOBILE BOOKING BAR =================== -->
 <nav class="book-bar" aria-label="Book a lesson">
   <a class="btn btn-lime" href="#text-to-book"><svg aria-hidden="true"><use href="#i-sms"/></svg>Text to book</a>
-  <a class="btn btn-ghost" href="#open-times">Book a lesson</a>
+  <a class="btn btn-ghost" href="https://calendly.com/gozza1979/30min" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book online</a>
 </nav>
 
 <!-- =================== SECTION: FOOTER =================== -->
@@ -1416,9 +1421,9 @@ footer .logo{font-size:.95rem}
     var today, nowMin, days = [], step, notice;
     /* Club hours are hard blocks in this picker (America/Toronto).
        availability.json open/close values, the embedded fallback, and URL
-       params cannot loosen them: weekday lessons must end by 5pm, weekend
+       params cannot loosen them: weekday lessons cannot start before noon and must end by 5pm, weekend
        lessons cannot start before noon, and Thursday is never offered. */
-    var WEEKDAY_OPEN = 11*60+30, WEEKDAY_CLOSE = 17*60;
+    var WEEKDAY_OPEN = 12*60, WEEKDAY_CLOSE = 17*60;
     var WEEKEND_OPEN = 12*60, WEEKEND_CLOSE = 22*60;
     var allowed = {0:1,1:1,2:1,3:1,5:1,6:1}; /* Sun Mon Tue Wed Fri Sat (Thursday=4 closed) */
     function dObj(s){ var a=s.split('-'); return new Date(Date.UTC(+a[0],a[1]-1,+a[2],12)); }
