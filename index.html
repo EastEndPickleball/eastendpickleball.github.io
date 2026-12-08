@@ -115,7 +115,22 @@
     "@type": "Person",
     "name": "Andrew",
     "jobTitle": "Level 1 Certified Pickleball Instructor",
-    "image": "https://eastendpickleball.github.io/assets/andrew-web.jpg?v=3"
+    "image": "https://eastendpickleball.github.io/assets/andrew-web.jpg?v=3",
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Instructor 1: Instructing Beginners (National Coach Education for Pickleball)",
+        "credentialCategory": "certificate",
+        "recognizedBy": { "@type": "Organization", "name": "Tennis Canada" },
+        "validUntil": "2030",
+        "image": "https://eastendpickleball.github.io/assets/tennis-canada-certificate.webp"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Respect in Sport for Activity Leaders",
+        "credentialCategory": "certificate"
+      }
+    ]
   },
   "knowsAbout": [
     "Pickleball",
@@ -338,7 +353,7 @@
       "name": "How do I see which lesson times are open?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Check the availability calendar on this page. Green times are open and grey times are booked. Tap a green time to request it on Calendly, with that day and time filled in. An open time is not a confirmed booking: lessons depend on the club's court availability, so Andrew confirms by email or text once the court is secured, and only then is the lesson booked. He keeps a 30-minute break after every lesson, so the next open time is 30 minutes after a lesson ends."
+        "text": "Check the availability calendar on this page. Green times are open and grey times are booked. Tap a green time to request it on Calendly, with that day and time filled in. He keeps a 30-minute break after every lesson, so the next open time is 30 minutes after a lesson ends."
       }
     },
     {
@@ -362,7 +377,7 @@
       "name": "Are lessons good for complete beginners?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Andrew is a Level 1 Certified Pickleball Instructor who coaches beginners through intermediates. New players start with the basics: grip, footwork, serves, returns and scoring."
+        "text": "Yes. Andrew is a Level 1 Certified Pickleball Instructor, certified by Tennis Canada through the National Coaching Certification Program (NCCP Instructor 1: Instructing Beginners), and he is also Respect in Sport certified. He coaches beginners through intermediates. New players start with the basics: grip, footwork, serves, returns and scoring."
       }
     },
     {
@@ -378,7 +393,7 @@
       "name": "How do I book a pickleball lesson?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Book online with Calendly: tap a green time on the availability calendar, or use the Book online button. That sends Andrew a request \u2014 it is not a confirmed lesson until he secures a court at Picktopia and confirms with you by email or text. For questions, text 647-700-7014."
+        "text": "Book online with Calendly: tap a green time on the availability calendar, or use the Book online button. That sends Andrew a request. For questions, text 647-700-7014."
       }
     }
   ]
@@ -430,7 +445,8 @@ var SITE = {
     { name: "Sunday",    short: "Sun", open: true  }
   ],
 
-  /* ---- AVAILABILITY NOTICE (the banner near the top and in Book a Lesson) ----
+  /* ---- AVAILABILITY NOTICE (no longer shown on the page; the schedule is in
+     Open lesson times and the FAQ) ----
      showNotice: true shows it, false hides it.
      Leave noticeText as "" to have it written automatically from the days above. */
   showNotice: true,
@@ -557,8 +573,22 @@ p{margin:0 0 1em}
 .feat:hover{transform:translateY(-4px);border-color:var(--mint)}
 .feat .ic{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:var(--navy);color:var(--lime);display:grid;place-items:center}
 .feat .ic svg{width:30px;height:30px}
-.feat h3{font-size:.92rem;margin:0;text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
+.feat .feat-title{font-family:var(--display);font-stretch:112%;font-weight:800;line-height:1.05;font-size:.92rem;margin:0;text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
 
+/* ---------- Certificate badge (About) ---------- */
+.cert-badges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px}
+.cert-badge{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:8px 10px;max-width:100%;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:8px 14px;color:var(--navy);text-decoration:none;font-weight:800;font-size:.92rem;line-height:1.25;box-shadow:0 4px 14px rgba(11,42,91,.08);transition:transform .15s,box-shadow .15s}
+.cert-badge:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,42,91,.16)}
+.cert-badge:focus-visible{outline:3px solid var(--lime-2);outline-offset:2px}
+.cert-badge-ic{flex:none;width:26px;height:26px;padding:4px;border-radius:50%;background:var(--lime);color:var(--navy)}
+.cert-badge>span:not(.sr-only){min-width:0}
+@media (max-width:440px){.cert-badge{font-size:.84rem;padding:8px 12px;gap:8px}}
+.cert-badge-ext{display:inline-block;width:13px;height:13px;vertical-align:-1px;margin-left:2px;color:var(--navy-2);opacity:.75}
+.cert-ris{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:var(--navy)}
+.cert-ris svg{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--lime);color:var(--navy)}
+/* ---------- Friendly confirmation line under the open-times calendar ---------- */
+.av-confirm{display:flex;align-items:center;gap:10px;margin:18px 0 0;background:#eefbe3;border:1px solid #bfe39a;border-radius:14px;padding:10px 14px;color:var(--navy);font-weight:600;font-size:.95rem}
+.av-confirm svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--lime);color:var(--navy)}
 /* ---------- About ---------- */
 .about .wrap{display:grid;gap:44px;align-items:center;grid-template-areas:"photo" "text" "time"}
 .about-photo{grid-area:photo}.about-text{grid-area:text}.about-card{grid-area:time}
@@ -892,9 +922,9 @@ footer .logo{font-size:.95rem}
 <!-- =================== SECTION: NAVIGATION BAR =================== -->
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="East End Pickleball, back to top">
+    <a class="logo" href="#top">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#B6F03C"/><g fill="#0B2A5B"><circle cx="20" cy="11" r="2.4"/><circle cx="12" cy="17" r="2.4"/><circle cx="28" cy="17" r="2.4"/><circle cx="15" cy="27" r="2.4"/><circle cx="25" cy="27" r="2.4"/><circle cx="20" cy="20" r="2"/></g></svg>
-      <span>East End Pickleball<small>Scarborough</small></span>
+      <span>East End Pickleball<small>Scarborough</small></span><span class="sr-only">, back to top</span>
     </a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navlinks">
@@ -915,8 +945,6 @@ footer .logo{font-size:.95rem}
   <div class="wrap">
     <div>
       <h1><span class="kicker">East End Pickleball · Pickleball Lessons in Scarborough</span> Level up your <span class="hl">pickleball</span> game</h1>
-      <!-- Availability banner: edit in SITE SETTINGS at the top -->
-      <p class="notice js-notice" role="status"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="js-notice-text">Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</span></p>
       <div class="cred"><svg aria-hidden="true"><use href="#i-cert"/></svg>Level 1 Certified Instructor</div>
       <p class="sub">Fun, focused <strong>private &amp; group pickleball coaching</strong> for beginners to intermediates in Scarborough's East End, with a Level 1 certified pickleball instructor at <span data-site="venueName">Picktopia</span>.</p>
       <div class="hero-ctas">
@@ -952,13 +980,13 @@ footer .logo{font-size:.95rem}
 <!-- =================== SECTION: FEATURE ICONS =================== -->
 <section class="features" aria-label="What's included">
   <div class="wrap feat-grid">
-    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-paddle"/></svg></div><h3>Paddles Included</h3></div>
-    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-ball"/></svg></div><h3>Balls Included</h3></div>
-    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-ticket"/></svg></div><h3>Court Fees Included</h3></div>
-    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-indoor"/></svg></div><h3>Indoor Courts</h3></div>
-    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-nine"/></svg></div><h3><span data-site="courts">9</span> Dedicated Courts</h3></div>
-    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-cert"/></svg></div><h3>Level 1 Certified</h3></div>
-    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-steps"/></svg></div><h3>Beginner to Intermediate</h3></div>
+    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-paddle"/></svg></div><p class="feat-title">Paddles Included</p></div>
+    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-ball"/></svg></div><p class="feat-title">Balls Included</p></div>
+    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-ticket"/></svg></div><p class="feat-title">Court Fees Included</p></div>
+    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-indoor"/></svg></div><p class="feat-title">Indoor Courts</p></div>
+    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-nine"/></svg></div><p class="feat-title"><span data-site="courts">9</span> Dedicated Courts</p></div>
+    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-cert"/></svg></div><p class="feat-title">Level 1 Certified</p></div>
+    <div class="feat reveal"><div class="ic"><svg aria-hidden="true"><use href="#i-steps"/></svg></div><p class="feat-title">Beginner to Intermediate</p></div>
   </div>
 </section>
 
@@ -992,6 +1020,16 @@ footer .logo{font-size:.95rem}
       <span class="eyebrow">About Me</span>
       <h2>Your Scarborough pickleball coach</h2>
       <p>Hey, I'm Andrew! I've been playing racquet sports since I first picked up a tennis racquet at age 5, and for over 7 years now, pickleball has been my game. I'm a Level 1 Certified Pickleball Instructor, and I love helping players get better, have more fun and play with confidence.</p>
+      <!-- CERTIFICATE BADGE: opens the Tennis Canada / NCCP certificate image in a new tab.
+           To swap the image: replace assets/tennis-canada-certificate.webp and update width/height. -->
+      <div class="cert-badges">
+        <a class="cert-badge" href="assets/tennis-canada-certificate.webp" target="_blank" rel="noopener">
+          <svg class="cert-badge-ic" aria-hidden="true"><use href="#i-cert"/></svg>
+          <span>Tennis Canada certified &middot; NCCP Instructor&nbsp;1</span>
+          <span class="sr-only">(view certificate, opens in a new tab)</span>
+        </a>
+        <span class="cert-ris"><svg aria-hidden="true"><use href="#i-check"/></svg>Respect in Sport certified</span>
+      </div>
       <p>I coach beginners through intermediates. Brand new to the game? We'll start with the basics, from grip and footwork to serves, returns and scoring, so you can jump into a game feeling ready. Already playing? We'll sharpen your dinks, drops and third shots, tighten up your positioning and build smarter strategy.</p>
       <ul class="checks">
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Fun, supportive and encouraging sessions</li>
@@ -1143,7 +1181,7 @@ footer .logo{font-size:.95rem}
       </details>
       <details>
         <summary><h3>How do I see which lesson times are open?</h3></summary>
-        <div class="ans"><p>Check the <a href="#availability">availability calendar</a>. Green times are open and grey times are booked. Tap a green time to request it on Calendly, with that day and time filled in. An open time is not a confirmed booking: lessons depend on the club's court availability, so I'll confirm by email or text once the court is secured, and only then is it booked. I keep a 30-minute break after every lesson, so the next open time is 30 minutes after a lesson ends.</p></div>
+        <div class="ans"><p>Check the <a href="#availability">availability calendar</a>. Green times are open and grey times are booked. Tap a green time to request it on Calendly, with that day and time filled in. I keep a 30-minute break after every lesson, so the next open time is 30 minutes after a lesson ends.</p></div>
       </details>
       <details>
         <summary><h3>How do I pay for a lesson?</h3></summary>
@@ -1155,7 +1193,7 @@ footer .logo{font-size:.95rem}
       </details>
       <details>
         <summary><h3>Are lessons good for complete beginners?</h3></summary>
-        <div class="ans"><p>Yes. Andrew is a Level 1 Certified Pickleball Instructor who coaches beginners through intermediates. New players start with the basics: grip, footwork, serves, returns and scoring.</p></div>
+        <div class="ans"><p>Yes. Andrew is a Level 1 Certified Pickleball Instructor, certified by Tennis Canada through the National Coaching Certification Program (NCCP Instructor 1: Instructing Beginners), and he is also Respect in Sport certified. He coaches beginners through intermediates. New players start with the basics: grip, footwork, serves, returns and scoring.</p></div>
       </details>
       <details>
         <summary><h3>What days and times are lessons available?</h3></summary>
@@ -1163,7 +1201,7 @@ footer .logo{font-size:.95rem}
       </details>
       <details>
         <summary><h3>How do I book a pickleball lesson?</h3></summary>
-        <div class="ans"><p>Book online with Calendly: tap a green time on the <a href="#availability">availability calendar</a>, or use the Book online button. That sends me a request &mdash; it is not a confirmed lesson until I secure a court at Picktopia and confirm with you by email or text. For questions, text 647-700-7014.</p></div>
+        <div class="ans"><p>Book online with Calendly: tap a green time on the <a href="#availability">availability calendar</a>, or use the Book online button. That sends me a request. For questions, text 647-700-7014.</p></div>
       </details>
     </div>
   </div>
@@ -1179,7 +1217,7 @@ footer .logo{font-size:.95rem}
     <div class="avail-head reveal">
       <span class="eyebrow">Availability</span>
       <h2>Open lesson times</h2>
-      <p class="lead">Pick a day, then tap a green time to request it on Calendly. A request is not a confirmed lesson &mdash; I'll confirm by email or text once the court is secured at Picktopia. Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</p>
+      <p class="lead">Pick a day, then tap a green time to request it on Calendly. Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</p>
     </div>
     <div class="avail-card reveal" id="open-times">
       <div class="av-bar">
@@ -1192,10 +1230,7 @@ footer .logo{font-size:.95rem}
       <div class="av-days js-av-days" role="tablist" aria-label="Lesson days"></div>
       <h3 class="av-daytitle js-av-title" aria-live="polite"></h3>
       <div class="av-slots js-av-slots"></div>
-      <div class="av-disclaimer" role="note">
-        <strong>&#9888; An available time slot is NOT a confirmed booking</strong>
-        <p>Every lesson depends on the club's court availability, which may not match my calendar. Tap a green time to send a request on Calendly. I will confirm with you by email or text once the court is secured, and only then is your lesson booked. A Calendly request does not book a court at Picktopia on its own.</p>
-      </div>
+      <p class="av-confirm" role="note"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Requests are confirmed by text once the court is booked.</span></p>
       <p class="av-note"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>I keep a 30-minute break after every lesson to recover, so the next open time is 30 minutes after a lesson ends. For example, if a lesson runs 10 to 11am, the next start is 11:30am. Prices shown are the private 1-on-1 hourly rate for that day and start time, with weekend rates on Saturday and Sunday (tax included, court, balls &amp; paddles included). Group rates are in <a href="#pricing">Pricing</a>. Cash or Interac e-Transfer only.</span></p>
       <p class="av-stale js-av-stale" role="status" hidden>Times may be out of date &mdash; please confirm the slot on Calendly.</p>
       <p class="av-meta js-av-meta">Tap a green time to request that slot on Calendly. For questions, text <span data-site="phoneDisplay">647-700-7014</span>.</p>
@@ -1212,7 +1247,7 @@ footer .logo{font-size:.95rem}
   <div class="wrap" style="position:relative">
     <span class="eyebrow">Book a Lesson</span>
     <h2>Book a pickleball lesson</h2>
-    <p class="lead">The way to book is online, through Calendly. Tap an open time in the <a href="#availability" style="color:var(--mint)">availability calendar</a> above, or use the Book online button, to send a request. I'll confirm by email or text once the court is secured at Picktopia. A Calendly request is not a confirmed lesson. For questions, text 647-700-7014.</p>
+    <p class="lead">The way to book is online, through Calendly. Tap an open time in the <a href="#availability" style="color:var(--mint)">availability calendar</a> above, or use the Book online button, to send a request. For questions, text 647-700-7014.</p>
 
     <div class="book-grid">
       <!-- Book online / questions card -->
@@ -1228,14 +1263,12 @@ footer .logo{font-size:.95rem}
         <ul class="days-list js-days-list" aria-label="Lesson days">
           <li class="open">Mon</li><li class="open">Tue</li><li class="open">Wed</li><li class="closed">Thu</li><li class="open">Fri</li><li class="open">Sat</li><li class="open">Sun</li>
         </ul>
-        <p class="notice js-notice"><svg aria-hidden="true"><use href="#i-cal"/></svg><span class="js-notice-text">Lessons are available Monday, Tuesday, Wednesday and Friday from 12pm to 5pm, and Saturday and Sunday from 12pm to 10pm. Thursday is a complete day off, with no bookings.</span></p>
       </div>
 
       <!-- What happens after a Calendly request -->
       <div class="bf reveal" id="booking-next">
         <h3>What happens next</h3>
-        <p>Book online with Calendly to send me a request for the time you want. I'll get a notification, then I'll confirm with you by email or text once a court is secured at Picktopia.</p>
-        <p><strong>A Calendly request is not a confirmed lesson</strong> and does not book a court at Picktopia. Please wait for my confirmation before you come to play.</p>
+        <p>Book online with Calendly to send me a request for the time you want. I'll get a notification and get back to you by email or text.</p>
         <a class="btn btn-lime btn-block" data-via="Book online (what happens next)" href="https://calendly.com/gozza1979/lesson" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-cal"/></svg>Book online</a>
       </div>
     </div>
@@ -1486,14 +1519,14 @@ footer .logo{font-size:.95rem}
         $('.js-av-slots').innerHTML = '<p class="av-empty">The calendar is being updated. <a data-via="Calendar (no times listed)" href="'+calendlyHref()+'" target="_blank" rel="noopener noreferrer">Book online</a> or <a data-via="Calendar (no times listed) text" href="'+smsHref()+'">text '+S.phoneDisplay+'</a> for open times.</p>'; return; }
       box.innerHTML = days.map(function(d,i){
         var dt=dObj(d.date);
-        if (d.spacer) return '<div class="av-day spacer" aria-hidden="true"></div>';
+        if (d.spacer) return '<div class="av-day spacer" role="presentation" aria-hidden="true"></div>';
         if (d.past){
-          return '<button type="button" class="av-day past" disabled aria-disabled="true" data-i="'+i+'">'+
+          return '<button type="button" role="tab" class="av-day past" disabled aria-disabled="true" aria-selected="false" data-i="'+i+'">'+
             '<b>'+f(dt,{weekday:'short'})+'</b><span>'+f(dt,{month:'short',day:'numeric'})+'</span>'+
             '<small>Past</small></button>';
         }
         if (d.closedThu || dayFullyClosed(d)){
-          return '<div class="av-day closed-thu" aria-disabled="true" aria-label="'+f(dt,{weekday:'long',month:'long',day:'numeric'})+', no availability">'+
+          return '<div class="av-day closed-thu" role="tab" aria-disabled="true" aria-selected="false" aria-label="'+f(dt,{weekday:'long',month:'long',day:'numeric'})+', no availability">'+
             '<b>'+f(dt,{weekday:'short'})+'</b><span>'+f(dt,{month:'short',day:'numeric'})+'</span>'+
             '<small><span class="av-label-full">No availability</span><span class="av-label-short">No spots</span></small></div>';
         }
