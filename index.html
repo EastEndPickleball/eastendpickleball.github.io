@@ -1224,6 +1224,7 @@ footer .logo{font-size:.95rem}
         <div class="av-len" role="group" aria-label="Lesson length">
           <button type="button" data-len="60" aria-pressed="true">1 hr</button>
           <button type="button" data-len="90" aria-pressed="false">1.5 hr</button>
+          <button type="button" data-len="120" aria-pressed="false">2 hr</button>
         </div>
         <ul class="av-legend" aria-hidden="true"><li><i class="g"></i>Available</li><li><i class="x"></i>Booked</li></ul>
       </div>
@@ -1375,7 +1376,7 @@ footer .logo{font-size:.95rem}
   function calendlyHref(dateStr, startMinutes, length){
     var qs = [];
     if (dateStr){ qs.push('month=' + dateStr.slice(0, 7)); qs.push('date=' + dateStr); }
-    if (length === 60 || length === 90) qs.push('duration=' + length);
+    if (length === 60 || length === 90 || length === 120) qs.push('duration=' + length);
     var q = qs.length ? ('?' + qs.join('&')) : '';
     if (dateStr && startMinutes != null && isFinite(startMinutes)){
       var iso = dateStr + 'T' + pad2(Math.floor(startMinutes / 60)) + ':' + pad2(startMinutes % 60) + ':00' + torontoOffset(dateStr, startMinutes);
@@ -1503,7 +1504,7 @@ footer .logo{font-size:.95rem}
     }
     /* Full-day close: Thursday off, the 4-hour booked-lesson cap, or an
        all-day busy event (blocked covers midnight-to-midnight). A day that
-       merely has 0 opens for the selected length (e.g. 1.5-hour) but still
+       merely has 0 opens for the selected length (e.g. 2-hour) but still
        has 1-hour slots must stay a normal clickable day. */
     function dayFullyClosed(d){
       if (!d || d.past || d.spacer) return false;
@@ -1513,7 +1514,7 @@ footer .logo{font-size:.95rem}
     }
     function isWeekend(date){ var w = dObj(date).getUTCDay(); return w === 0 || w === 6; }
     function priceAt(s, date){ if (isWeekend(date)) return S.weekendPrivatePrice; return S.privateDayPrice; }
-    function lenText(){ return len===90 ? '1.5-hour' : '1-hour'; }
+    function lenText(){ return len===60 ? '1-hour' : len===90 ? '1.5-hour' : '2-hour'; }
     function renderDays(){
       if (!days.length){ box.innerHTML=''; $('.js-av-title').textContent=''; 
         $('.js-av-slots').innerHTML = '<p class="av-empty">The calendar is being updated. <a data-via="Calendar (no times listed)" href="'+calendlyHref()+'" target="_blank" rel="noopener noreferrer">Book online</a> or <a data-via="Calendar (no times listed) text" href="'+smsHref()+'">text '+S.phoneDisplay+'</a> for open times.</p>'; return; }
