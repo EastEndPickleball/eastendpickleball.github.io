@@ -1502,8 +1502,8 @@ footer .logo{font-size:.95rem}
       }
       return out;
     }
-    /* Full-day close: Thursday off, the 4-hour booked-lesson cap, or an
-       all-day busy event (blocked covers midnight-to-midnight). A day that
+    /* Full-day close: Thursday off, or an all-day busy event
+       (blocked covers midnight-to-midnight). A day that
        merely has 0 opens for the selected length (e.g. 2-hour) but still
        has 1-hour slots must stay a normal clickable day. */
     function dayFullyClosed(d){
