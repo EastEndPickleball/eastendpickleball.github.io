@@ -445,6 +445,12 @@ var SITE = {
     { name: "Sunday",    short: "Sun", open: true  }
   ],
 
+  /* ---- WEEKEND BOOKING BLOCK ----
+     true  = every Saturday and Sunday in the open-times calendar is shown as
+             "Booked" and cannot be picked (set Dec 11 2026, per Andrew, until he says otherwise).
+     false = weekends are bookable again (also set BLOCK_WEEKENDS = False in build_availability.py). */
+  blockWeekends: true,
+
   /* ---- AVAILABILITY NOTICE (no longer shown on the page; the schedule is in
      Open lesson times and the FAQ) ----
      showNotice: true shows it, false hides it.
@@ -1494,6 +1500,7 @@ footer .logo{font-size:.95rem}
     function slotsFor(d, length){
       var L = length == null ? len : length;
       var out = [], w = dayWindow(d.date);
+      if (weekendBlocked(d)) return out;
       if (d.closedThu || d.past || d.spacer || !allowed[dObj(d.date).getUTCDay()]) return out;
       for (var s = w.open; s + L <= w.close; s += step){
         var ok = d.blocked.every(function(b){ return s + L <= b[0] || s >= b[1]; });
@@ -1513,6 +1520,8 @@ footer .logo{font-size:.95rem}
       return blocked.some(function(b){ return b[0] <= 0 && b[1] >= 1440; });
     }
     function isWeekend(date){ var w = dObj(date).getUTCDay(); return w === 0 || w === 6; }
+    /* WEEKEND BOOKING BLOCK: SITE.blockWeekends = true closes every Sat/Sun, whatever the data says. */
+    function weekendBlocked(d){ return S.blockWeekends === true && !!d && !d.past && !d.spacer && isWeekend(d.date); }
     function priceAt(s, date){ if (isWeekend(date)) return S.weekendPrivatePrice; return S.privateDayPrice; }
     function lenText(){ return len===60 ? '1-hour' : len===90 ? '1.5-hour' : '2-hour'; }
     function renderDays(){
@@ -1525,6 +1534,11 @@ footer .logo{font-size:.95rem}
           return '<button type="button" role="tab" class="av-day past" disabled aria-disabled="true" aria-selected="false" data-i="'+i+'">'+
             '<b>'+f(dt,{weekday:'short'})+'</b><span>'+f(dt,{month:'short',day:'numeric'})+'</span>'+
             '<small>Past</small></button>';
+        }
+        if (weekendBlocked(d)){
+          return '<div class="av-day closed-thu weekend-blocked" role="tab" aria-disabled="true" aria-selected="false" aria-label="'+f(dt,{weekday:'long',month:'long',day:'numeric'})+', booked">'+
+            '<b>'+f(dt,{weekday:'short'})+'</b><span>'+f(dt,{month:'short',day:'numeric'})+'</span>'+
+            '<small>Booked</small></div>';
         }
         if (d.closedThu || dayFullyClosed(d)){
           return '<div class="av-day closed-thu" role="tab" aria-disabled="true" aria-selected="false" aria-label="'+f(dt,{weekday:'long',month:'long',day:'numeric'})+', no availability">'+
@@ -1545,6 +1559,11 @@ footer .logo{font-size:.95rem}
       if (!d || d.spacer || d.past){
         $('.js-av-title').textContent = d && d.past ? long : '';
         slotsBox.innerHTML = d && d.past ? '<p class="av-empty">This day has already passed. Please pick another day.</p>' : '';
+        return;
+      }
+      if (weekendBlocked(d)){
+        $('.js-av-title').textContent = long;
+        slotsBox.innerHTML = '<div class="av-disclaimer" role="status"><strong>Booked</strong><p>Weekends are fully booked until further notice. Please pick a weekday.</p></div>';
         return;
       }
       if (d.closedThu || dayFullyClosed(d)){
@@ -1574,7 +1593,7 @@ footer .logo{font-size:.95rem}
       /* Hours come only from the WEEKDAY_ and WEEKEND_ hard blocks above, never from JSON or fallbacks. */
       step = (num(A.step) && A.step > 0) ? A.step : 30; notice = num(A.minNotice) ? A.minNotice : 60;
       sel = 0;
-      for (var i=0;i<days.length;i++){ if (!days[i].past && !days[i].closedThu && !days[i].spacer && !dayFullyClosed(days[i]) && slotsFor(days[i]).some(function(x){return x.ok})){ sel=i; break; } }
+      for (var i=0;i<days.length;i++){ if (!days[i].past && !days[i].closedThu && !days[i].spacer && !dayFullyClosed(days[i]) && !weekendBlocked(days[i]) && slotsFor(days[i]).some(function(x){return x.ok})){ sel=i; break; } }
       renderDays();
       var t = ts(A), meta = metaBase;
       if (isFinite(t)) meta += ' Last updated ' + new Date(t).toLocaleString('en-US',{timeZone:tz,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) + ' (Toronto time).';
